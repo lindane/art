@@ -195,6 +195,8 @@ def art(artname, number=1, space=1, __detailed_return=False):
         raise artError(ART_TYPE_ERROR)
     if not isinstance(number, int):
         raise artError(NUMBER_TYPE_ERROR)
+    if number < 1:
+        raise artError(NUMBER_TYPE_ERROR)
     if not isinstance(space, int):
         raise artError(SPACE_TYPE_ERROR)
     artname = artname.lower()
