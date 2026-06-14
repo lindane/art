@@ -347,7 +347,7 @@ def tsave(
     """
     try:
         if not isinstance(text, str):
-            raise Exception(TEXT_TYPE_ERROR)
+            raise artError(TEXT_TYPE_ERROR)
         files_list = os.listdir(os.getcwd())
         splitted_filename = filename.split(".")
         if len(splitted_filename) > 1:
