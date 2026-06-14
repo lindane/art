@@ -193,7 +193,7 @@ def art(artname, number=1, space=1, __detailed_return=False):
     """
     if not isinstance(artname, str):
         raise artError(ART_TYPE_ERROR)
-    if not isinstance(number, int):
+    if not isinstance(number, int) or number < 1:
         raise artError(NUMBER_TYPE_ERROR)
     if not isinstance(space, int):
         raise artError(SPACE_TYPE_ERROR)
