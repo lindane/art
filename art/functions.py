@@ -212,7 +212,8 @@ def art(artname, number=1, space=1, __detailed_return=False):
             raise artError(ART_NAME_ERROR)
     art_value = art_dic[artname]
     result = (art_value + " " * space) * number
-    result = result.strip()
+    if number > 1:
+        result = result.strip()
     if __detailed_return:
         return (result, artname)
     return result
