@@ -2,6 +2,7 @@
 """Art utility module."""
 import random
 
+from .errors import artError
 from .params import FONT_MAP
 from .params import DECORATION_NAMES, FONT_NAMES, NON_ASCII_FONTS
 from .params import RANDOM_FILTERED_FONTS
@@ -94,7 +95,13 @@ def indirect_font(font, text):
         font = random.choice(NON_ASCII_FONTS)
         return font
     if font not in fonts:
-        font = min(fonts, key=lambda x: distance_calc(font, x))
+        selected_font = min(fonts, key=lambda x: distance_calc(font, x))
+        min_distance = distance_calc(font, selected_font)
+        threshold = max(len(font), len(selected_font)) / 2
+        if min_distance < threshold:
+            font = selected_font
+        else:
+            raise artError("Invalid font name.")
     return font
 
 
